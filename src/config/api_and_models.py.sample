@@ -1,0 +1,91 @@
+"""API and model configuration registry for QA4OBDF evaluation.
+
+Copy this file to ``src/config/api_and_models.py`` and fill in your real
+``api_key`` and ``base_url`` values. ``src/config/api_and_models.py`` is
+gitignored and must never be committed with real credentials.
+"""
+
+from __future__ import annotations
+
+from copy import deepcopy
+from typing import Any
+
+
+apis: dict[str, dict[str, Any]] = {
+    "local": {
+        "api_key": "YOUR_LOCAL_API_KEY",
+        "base_url": "http://localhost:8000/v1",
+    },
+    "frontier": {
+        "api_key": "YOUR_API_KEY",
+        "base_url": "https://api.openai.com/v1",
+    },
+}
+
+api_model_configs: dict[str, dict[str, Any]] = {
+    "local_qwen_3_8b": {
+        "api_name": "local",
+        "provider": "openai",
+        "model": "Qwen/Qwen3-8B",
+        "params": {},
+    },
+    "local_qwen_3_5_9b": {
+        "api_name": "local",
+        "provider": "openai",
+        "model": "Qwen/Qwen3.5-9B",
+        "params": {},
+    },
+    "local_qwen_3_6_27b": {
+        "api_name": "local",
+        "provider": "openai",
+        "model": "Qwen/Qwen3.6-27B",
+        "params": {},
+    },
+    "local_qwen_3_32b": {
+        "api_name": "local",
+        "provider": "openai",
+        "model": "Qwen/Qwen3-32B",
+        "params": {},
+    },
+    "local_qwen_3_embedding_8b": {
+        "api_name": "local",
+        "provider": "openai",
+        "model": "Qwen/Qwen3-Embedding-8B",
+        "params": {},
+    },
+    "frontier_model": {
+        "api_name": "frontier",
+        "provider": "openai",
+        "model": "gpt-5.4",
+        "params": {},
+    },
+}
+
+default_params: dict[str, Any] = {
+    "timeout": 300,
+}
+
+
+def get_api_configuration(model_name: str, exclude_params: list[str] | None = None) -> dict[str, Any]:
+    if model_name not in api_model_configs:
+        raise KeyError(f"Unknown model config: {model_name}")
+
+    model_cfg = deepcopy(api_model_configs[model_name])
+    api_name = model_cfg["api_name"]
+    api_config = deepcopy(apis[api_name])
+    params = deepcopy(model_cfg.get("params") or {})
+
+    configuration = {
+        **api_config,
+        **default_params,
+        **params,
+        "api_name": api_name,
+        "provider": model_cfg.get("provider", "openai"),
+        "model": model_cfg["model"],
+        "params": params,
+    }
+
+    for param in exclude_params or []:
+        configuration.pop(param, None)
+
+    return configuration

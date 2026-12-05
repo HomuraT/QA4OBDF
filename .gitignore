@@ -1,0 +1,27 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & local runtime configs
+src/config/api_and_models.py
+.env
+.env.ontop
+
+# Downloaded dataset, Ontop installation, and experiment outputs
+datasets/
+outputs/
+results/
+tools/
+
+# Editors & OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+*.log

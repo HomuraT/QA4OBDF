@@ -1,0 +1,12 @@
+# SPARQL-LLM baseline runtime deps — HUMAN-READABLE INTENT ONLY.
+# The exact, byte-reproducible environment is the frozen lock `sparql_llm_lock.txt`
+# (use that to rebuild). The sparql-llm package itself is installed from PyPI as
+# `sparql-llm==0.1.4` (a non-editable release install, pinned in the lock); the matching
+# 0.1.4 source is also vendored at ../sparql-llm/ for offline installs. We install the
+# CORE package only (no [agent] extras): we drive a headless retrieve->generate->validate
+# loop ourselves, so langgraph/chainlit/redis are not needed.
+# sparql-llm==0.1.4   # installed from PyPI; see sparql_llm_lock.txt for the exact pin
+fastembed>=0.7.4
+qdrant-client>=1.16.2
+langchain-openai>=1.1.6
+langchain-core>=1.2.6
