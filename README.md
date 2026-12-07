@@ -9,6 +9,7 @@ Lin Ren<sup>1,2</sup>, Guohui Xiao<sup>1,2*</sup>, Zhiyan Yue<sup>1,2</sup>, Zhe
 <sup>1</sup>Southeast University &nbsp;·&nbsp; <sup>2</sup>Key Lab of New Generation AI Tech & Its Interdisciplinary Applications (MOE) &nbsp;·&nbsp; <sup>3</sup>Nanchang University &nbsp;·&nbsp; <sup>4</sup>Free University of Bozen-Bolzano
 
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027-b31b1b.svg)](#citation)
+[![Technical Appendix](https://img.shields.io/badge/Technical%20Appendix-PDF-blue.svg)](TechnicalAppendix.pdf)
 [![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-HMTT%2FQA4OBDF-ffd21e.svg)](https://huggingface.co/datasets/HMTT/QA4OBDF)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -21,7 +22,7 @@ Lin Ren<sup>1,2</sup>, Guohui Xiao<sup>1,2*</sup>, Zhiyan Yue<sup>1,2</sup>, Zhe
 
 **QA4OBDF** is a benchmark for natural language question answering over **Ontology-Based Data Federation (OBDF)**, where multiple heterogeneous relational databases are integrated under a single domain ontology via declarative Virtual Knowledge Graph (VKG) mappings.
 
-This repository hosts the official **execution-based evaluation harness** and **nine baseline implementations** (Text-to-SQL, Text-to-SPARQL, and VKG-based methods). The complete benchmark dataset (73 VKGs, 4,808 questions with paired executable SQL & SPARQL queries) is hosted on Hugging Face at **[huggingface.co/datasets/HMTT/QA4OBDF](https://huggingface.co/datasets/HMTT/QA4OBDF)**.
+This repository hosts the official **execution-based evaluation harness**, **nine baseline implementations** (Text-to-SQL, Text-to-SPARQL, and VKG-based methods), and the **[Technical Appendix (Appendices A–G)](TechnicalAppendix.pdf)**. The complete benchmark dataset (73 VKGs, 4,808 questions with paired executable SQL & SPARQL queries) is hosted on Hugging Face at **[huggingface.co/datasets/HMTT/QA4OBDF](https://huggingface.co/datasets/HMTT/QA4OBDF)**.
 
 <div align="center">
   <img src="assets/teaser.png" alt="QA4OBDF federated question example" width="600" />
@@ -219,6 +220,7 @@ uv run -m baselines.text2sparql.mapping_aware.run \
 
 ```text
 .
+├── TechnicalAppendix.pdf             # Technical Appendix (Appendices A–G)
 ├── assets/                           # Figures displayed in README
 ├── pyproject.toml
 ├── configs/vkg_import.py             # Ontop CLI resolution
